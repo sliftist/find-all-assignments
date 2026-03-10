@@ -1,0 +1,70 @@
+{
+  "name": "find-all-assignments",
+  "displayName": "Find All Assignments",
+  "description": "Find all assignments to a symbol in TypeScript files",
+  "version": "0.2.5",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/find-all-assignments.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onCommand:findAllAssignments.find"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "findAllAssignments.find",
+        "title": "🔍 Find All Assignments"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "assignments-container",
+          "title": "Assignments",
+          "icon": "$(search)"
+        }
+      ]
+    },
+    "views": {
+      "assignments-container": [
+        {
+          "id": "findAllAssignmentsView",
+          "name": "Assignments"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "findAllAssignments.find",
+          "when": "resourceLangId == typescript",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@swc/core": "^1.4.0"
+  }
+}
